@@ -1,0 +1,44 @@
+---
+title: "Learning about (actual) crypto"
+description: "Book review of Real World Cryptography by David Wong"
+publishDate: "2025-07-12"
+tags: ["cryptography"]
+---
+
+In my ever ambitious yet naiive way of living life, I attempted to learn Zig and write a Web3 wallet at the same time. Although many technically savvy individuals absolutely hate cryptocurrency and everything they stand for, I would argue that the UX that wallets provide are an amazing coincidence and we should explore this further, something which I fully intend to do.
+
+In making this little project, when it came time to dealing with passwords, mnemonics and other low level data wrangling and hiding, I was completely lost. Claude told me I needed to use something called a PBKDF to derive a private key, and then use AES-GCM to encrypt the data I was dealing with to eventually store. What the fuck are these abbreviations? My curiosity was sparked.
+
+And so began my journey into learning cryptography. After a small bit of research, I found the book Real World Cryptography by David Wong. In the interest of forcing myself to write more, I thought I might share some reflections I had while reading this great book as well as random rabbitholes I went through, and hope that it might inspire you to read about this subject as well.
+
+One of the aspects that had always drawn me to cryptography was its use of prime numbers. Something that historically has been relegated to pure math, mostly an exploration for curiosity's sake rather than application. This was until the advent of public key cryptography in the 70s, which brought with it a core usage of prime numbers. And now it underlies our digital world.
+
+To start, I think one of the most interesting things about cryptography is that, at least from my initial impressions, it is almost more engineering than it is a science. As in, there are no hard proofs that cryptographic primitives or protocols are secure. There is no actual way of proving this without making some assumptions. But based on current computational capabilities, the hardness of certain mathematical problems, and extensive testing, the high priests aka cryptoanalysts deem that some primitive or protocol is secure and can be used in the real world. It is a never ending game of cat and mouse, where some crypto is used and later found to be insecure, and we find new and better ways. This has generally worked for us, however this requires high amounts of trust in the cryptoanalysts. A case that comes to mind that this has come into question is the suspicion that the NSA has a backdoor to the P256 elliptic curve, which subsequently led to Satoshi using an alternative curve for Bitcoin. Fascinating!
+
+Cryptography is much more like an art than I expected. The most striking thing to me was how a lot of these primitives we use are not necessarily *proven* to be secure, as there is no real way of knowing this. We just have not found a way to break these systems in practical ways. As such, we standardize and use heuristics bestowed upon us by the high priests aka cryptographers that these systems are not practically breakable. This obviously leads to trust issues, like the alleged backdoor of p256 (give link), but overall has worked well.
+
+Cryptography is primarily used for information encryption, compression and authentication. There are *many* techniques for all of these. The major areas detailed in the book are
+  - Hash functions
+  - Symmetric encryption
+  - Asymmetric encryption
+  - Digital Signature algorithms
+  - Message Authentication Codes
+  - Randomness
+  - These primitives are often combined for various protocols, which underpins the systems in our digital lives. The main ones you might have heard of are TLS, which authenticates your connection to websites, Bitcoin, the original cryptocurrency, and Single-Sign On (SSO), the annoying password replacement that many popular services use today.
+
+I won't go into nitty gritty detail of these subjects. However, I did want to share some insights and tidbits I learned from reading this book or from reading subjects I learned about from this book
+
+The first and most profound part of reading this book was the explanation of Diffie-Hellman Key Exchange, which is the primary way that we securely pass keys to eachother without fear of Man in the middle (MITM) attacks. This algorithm was published in the 70s and is used *everywhere* in our digital lives. When I read the author's explanation of how this works, my jaw dropped. Such an elegant construction with so many far reaching implications. A true work of art. I'll spare you my butchered explanation and instead link you to a [great article by Practical Cryptography.](https://cryptobook.nakov.com/key-exchange/diffie-hellman-key-exchange)
+
+Speaking of MITM, there are many attacks that I learned about that are typically used to model the defenses that a particular crypto provides. The ones off the top of my head are
+	- MITM - man in the middle, where there is someone who is in the middle of 2 parties trying to securely communicate
+	- Timing Attacks - This one is fascinating. It is where an attacker sees how long a cryptographic operation occurs in order to brute force. ie, inputA takes 10 milliseconds, but inputB takes 12 milliseconds. This means inputB is closer to the secret.
+	- Power Analysis Attack - This is even more interesting. Just like a timing attack, but instead of looking at the time it takes to process a crypto operation, examine the *power usage*.
+	- Wrench Attack - My personal favorite
+	  https://imgs.xkcd.com/comics/security.png
+
+One other interesting things I learned. Daniel Bernstein, an incredibly influential cryptographer, is responsible for not only designing many cryptographic primitives, but also wrote one of the most widely used cryptography libraries NaCL. More info [here.](https://www.metzdowd.com/pipermail/cryptography/2016-March/028824.html)
+
+Finishing this book and going through these other related rabbitholes has been more fun than I had expected. There was a world that was adjacent to me, but I thought was too difficult to understand. But it turns out, the underlying principles are not that hard to learn. There are of course complex parts, but learning the fundamentals is doable and rewarding.
+
+I feel like this world is changing faster than ever. Just in the last 4-5 years, there have been significant advancements in Zero-Knowledge protocols as well as FHE. And NIST has now begun standardizing post-quantum cryptography in preparation of quantum supremacy. As a curious individual, it seems like the perfect time for me. I'm excited to learn more, and will share more as I go!

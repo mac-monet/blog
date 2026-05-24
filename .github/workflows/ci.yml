@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Check for build and type issues
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Setup node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: "bun"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+        # use astro check for issues
+      - name: Run Astro check
+        run: bun astro check
+
+        # ensure build works
+      - name: Run Astro build
+        run: bun run build
