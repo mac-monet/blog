@@ -25,12 +25,12 @@ export const menuLinks: { path: string; title: string }[] = [
 		title: "Home",
 	},
 	{
-		path: "/about/",
-		title: "About",
+		path: "https://x.com/MacMonet256",
+		title: "X",
 	},
 	{
-		path: "/posts/",
-		title: "Writing",
+		path: "https://github.com/mac-monet",
+		title: "GitHub",
 	},
 ];
 

@@ -19,15 +19,20 @@ import { siteConfig } from "../../site.config";
 			id="navigation-menu"
 		>
 			{
-				menuLinks.map((link) => (
-					<a
-						aria-current={Astro.url.pathname === link.path ? "page" : false}
-						class="text-accent px-2 py-4 text-base font-semibold sm:px-4 sm:py-0 sm:underline-offset-2 sm:hover:underline"
-						href={link.path}
-					>
-						{link.title}
-					</a>
-				))
+				menuLinks.map((link) => {
+					const isExternal = link.path.startsWith("http");
+					return (
+						<a
+							aria-current={!isExternal && Astro.url.pathname === link.path ? "page" : false}
+							class="text-accent px-2 py-4 text-base font-semibold sm:px-4 sm:py-0 sm:underline-offset-2 sm:hover:underline"
+							href={link.path}
+							rel={isExternal ? "noreferrer" : undefined}
+							target={isExternal ? "_blank" : undefined}
+						>
+							{link.title}
+						</a>
+					);
+				})
 			}
 		</nav>
 	</div>

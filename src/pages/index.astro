@@ -1,39 +1,72 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import PostPreview from "@/components/blog/PostPreview.astro";
-import { getAllPosts } from "@/data/post";
+import { getAllPosts, getUniqueTags, groupPostsByYear } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 import { collectionDateSort } from "@/utils/date";
 
-// Posts
-const MAX_POSTS = 10;
 const allPosts = await getAllPosts();
 const allPostsByDate = allPosts.sort(collectionDateSort) as CollectionEntry<"post">[];
-const latestPosts = allPostsByDate.slice(0, MAX_POSTS);
+const uniqueTags = getUniqueTags(allPosts).slice(0, 7);
+const groupedByYear = groupPostsByYear(allPostsByDate);
+const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 ---
 
 <PageLayout meta={{ title: "Home" }}>
 	<section>
-		<p class="mb-4">
-			I write notes and essays about ideas that are easier to understand when they are seen,
-			moved around, or taken apart.
-		</p>
 		<p>
-			This site is starting as a simple blog, but it is built for deeper visual essays:
-			interactive diagrams, small simulations, annotated data, and explanations that need more than
-			paragraphs and static images.
+			Here I document the random rabbitholes I end up in.
 		</p>
 	</section>
 	<section class="mt-16">
-		<h2 class="title text-accent mb-8"><a href="/posts/">Writing</a></h2>
-		<ul class="space-y-5" role="list">
+		<div class="mb-12 flex items-center gap-3">
+			<h2 class="title">Writing</h2>
+			<a class="text-accent" href="/rss.xml" target="_blank">RSS</a>
+		</div>
+		<div class="grid sm:grid-cols-[3fr_1fr] sm:gap-x-8 sm:gap-y-16">
+			<div>
+				{
+					descYearKeys.map((yearKey) => (
+						<section class="mb-16">
+							<h3 id={`year-${yearKey}`} class="title text-lg">
+								<span class="sr-only">Posts in</span>
+								{yearKey}
+							</h3>
+							<ul class="mt-5 space-y-4 text-start">
+								{groupedByYear[yearKey]?.map((p) => (
+									<li class="grid gap-y-1 sm:grid-cols-[auto_1fr] sm:gap-x-8 sm:[&_q]:col-start-2">
+										<PostPreview post={p} />
+									</li>
+								))}
+							</ul>
+						</section>
+					))
+				}
+			</div>
 			{
-				latestPosts.map((p) => (
-					<li class="grid gap-1 sm:grid-cols-[auto_1fr]">
-						<PostPreview post={p} />
-					</li>
-				))
+				!!uniqueTags.length && (
+					<aside>
+						<h3 class="title mb-4 flex items-center gap-1 text-lg">Tags</h3>
+						<ul class="flex flex-wrap gap-2">
+							{uniqueTags.map((tag) => (
+								<li>
+									<a class="cactus-link flex items-center justify-center" href={`/tags/${tag}/`}>
+										<span aria-hidden="true">#</span>
+										<span class="sr-only">View all posts with the tag</span>
+										{tag}
+									</a>
+								</li>
+							))}
+						</ul>
+						<span class="mt-4 block sm:text-end">
+							<a class="hover:text-link" href="/tags/">
+								View all <span aria-hidden="true">→</span>
+								<span class="sr-only">blog tags</span>
+							</a>
+						</span>
+					</aside>
+				)
 			}
-		</ul>
+		</div>
 	</section>
 </PageLayout>
