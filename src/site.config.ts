@@ -2,7 +2,7 @@ import type { AstroExpressiveCodeOptions } from "astro-expressive-code";
 import type { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
-	url: "https://macmonet.com/",
+	url: "https://macmonet.blog/",
 	title: "Mac Monet",
 	author: "Mac Monet",
 	description: "Notes, essays, and visual explanations from Mac Monet.",
