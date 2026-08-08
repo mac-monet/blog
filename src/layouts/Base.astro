@@ -12,13 +12,18 @@ interface Props {
 }
 
 const {
-	meta: { articleDate, description = siteConfig.description, title },
+	meta: { articleDate, description = siteConfig.description, ogImage, title },
 } = Astro.props;
 ---
 
 <html class="scroll-smooth" lang={siteConfig.lang}>
 	<head>
-		<BaseHead articleDate={articleDate} description={description} title={title} />
+		<BaseHead
+			articleDate={articleDate}
+			description={description}
+			ogImage={ogImage}
+			title={title}
+		/>
 		<ThemeProvider />
 	</head>
 	<body

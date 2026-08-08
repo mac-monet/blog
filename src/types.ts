@@ -20,6 +20,7 @@ export interface PaginationLink {
 export interface SiteMeta {
 	articleDate?: string | undefined;
 	description?: string;
+	ogImage?: ImageMetadata | undefined;
 	title: string;
 }
 
